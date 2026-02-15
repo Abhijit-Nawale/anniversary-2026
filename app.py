@@ -1,57 +1,53 @@
 import streamlit as st
-import time
 
-# --- CONFIGURATION ---
-st.set_page_config(page_title="Happy Anniversary!", page_icon="❤️")
+# Setup the page look
+st.set_page_config(page_title="Anniversary Surprise!", page_icon="❤️")
 
-# Initializing a simple "page tracker" in the session
-if 'page' not in st.session_state:
-    st.session_state.page = 'funny'
+# Create a "State" to remember if she clicked the button
+if 'celebrate' not in st.session_state:
+    st.session_state.celebrate = False
 
-# --- PAGE 1: THE FUNNY QUESTION ---
-if st.session_state.page == 'funny':
-    st.title("⚠️ Urgent Account Notification")
-    st.subheader("Your 'Best Wife Ever' subscription is expiring today!")
+# --- PAGE 1: THE FUNNY PART ---
+if not st.session_state.celebrate:
+    st.title("⚠️ System Alert: Subscription Update")
+    st.subheader("Your 'Amazing Wife & Mom' membership is up for renewal!")
     
-    st.write("Do you wish to renew your contract for another year of dealing with my jokes?")
+    st.write("Current Member: **Aarti**")
+    st.write("Membership Status: **Legendary**")
     
+    st.info("Do you wish to extend your contract with Abhijit for another 100 years?")
+
     col1, col2 = st.columns(2)
-    
     with col1:
-        if st.button("YES! (And I want a bonus gift)"):
-            st.session_state.page = 'celebrate'
+        if st.button("YES! (Confirm Renewal)"):
+            st.session_state.celebrate = True
             st.rerun()
-            
     with col2:
-        if st.button("NO (Error 404: Option Not Found)"):
-            st.warning("Invalid choice. Please try again. System does not recognize 'No'.")
+        if st.button("NO (Error 404)"):
+            st.error("Action Blocked: 'No' is not a valid response for this user.")
 
 # --- PAGE 2: THE CELEBRATION ---
-elif st.session_state.page == 'celebrate':
+else:
     st.balloons()
-    st.title("Happy 5th Anniversary! ❤️")
+    st.title("Happy 5th Anniversary, Aarti! ❤️")
     
-    # 1. Add your Audio
-    # Replace 'our_song.mp3' with your actual file name
+    # 1. Play your Video
+    # Make sure your file is named 'anniversary_video.mp4'
     try:
-        audio_file = open('our_song.mp3', 'rb')
-        audio_bytes = audio_file.read()
-        st.audio(audio_bytes, format='audio/mp3', start_time=0)
+        video_file = open('anniversary_video.mp4', 'rb')
+        video_bytes = video_file.read()
+        st.video(video_bytes)
     except FileNotFoundError:
-        st.info("🎵 *Music will play here once you add 'our_song.mp3' to your folder!*")
+        st.warning("🎥 Video file not found. Make sure 'anniversary_video.mp4' is in your GitHub folder!")
 
-    st.write("### Five years down, forever to go.")
+    # 2. Your Message
+    st.markdown(f"""
+    ### 16.02.2021 – 16.02.2026
+    Five years of love, laughter, and building our life together. 
+    Thank you for being the heart of our home and the best mother to **Arjun**.
+    """)
 
-    # 2. Photo Gallery
-    # You can list your photo filenames here
-    images = ['photo1.jpg', 'photo2.jpg', 'photo3.jpg'] 
-    
-    cols = st.columns(len(images))
-    for i, img_path in enumerate(images):
-        try:
-            cols[i].image(img_path, use_container_width=True)
-        except:
-            cols[i].write(f"[Photo {i+1} goes here]")
-
+    # 3. Optional: Extra Photos below the video
+    # If you still want photos, keep this. If not, you can delete this section.
     st.write("---")
-    st.write("Thank you for being the best partner and a wonderful mother to Arjun. I love you!")
+    st.write("I love you more every day! — Abhijit")
